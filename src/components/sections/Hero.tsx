@@ -69,7 +69,7 @@ export default function Hero() {
           </p>
 
           <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-5xl xl:text-6xl">
-            {personalInfo.name}
+            {personalInfo.fullName}
             <span className="text-accent-text">.</span>
           </h1>
 

@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rafsan Rad | Full Stack Developer",
   description:
-    "Full Stack Developer passionate about Next.js, TypeScript, Node.js, Express and PostgreSQL.",
+    "Full Stack Developer passionate about building modern, scalable and user-friendly web applications.",
 };
 
 export default function RootLayout({

@@ -1,4 +1,3 @@
-
 import type { Project } from "@/types/project";
 
 export const projects: Project[] = [
@@ -6,7 +5,7 @@ export const projects: Project[] = [
     slug: "rentnest",
     title: "RentNest",
     category: "Rental Marketplace",
-    image: "/images/projects/rentnest.jpg",
+    image: "/images/projects/rentnest.png",
 
     shortDescription:
       "A full-stack rental marketplace connecting landlords and tenants through a streamlined property rental experience.",
@@ -49,109 +48,78 @@ export const projects: Project[] = [
       "Automated rental payment reminders.",
     ],
 
-    liveUrl: "",
-    clientGithub: "",
-    serverGithub: "",
+    liveUrl: "https://rentnext-frontend.vercel.app/",
+    clientGithub: "https://github.com/rafsanrad/rentnext-frontend",
+    serverGithub: "https://github.com/rafsanrad/rentnest-backend",
   },
 
   {
-    slug: "ph-healthcare",
-    title: "PH Healthcare",
-    category: "Healthcare Platform",
-    image: "/images/projects/ph-healthcare.jpg",
+    slug: "gridguard",
+    title: "GridGuard",
+    category: "Load Shedding & Power Management",
+    image: "/images/projects/gridguard.png",
 
     shortDescription:
-      "A healthcare backend designed to manage doctors, patients, appointments and digital payments.",
+      "A full-stack power management platform designed to simplify load shedding schedules, power outage reporting, service requests and digital payments.",
 
     description:
-      "PH Healthcare is a backend application that simplifies healthcare management through doctor registration, patient accounts, appointment booking, verification workflows and online payment integration. It uses a modular architecture with relational database management.",
-
-    technologies: [
-      "Node.js",
-      "Express.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "Cloudinary",
-      "bKash",
-    ],
-
-    features: [
-      "Doctor and patient account management",
-      "Doctor verification workflow",
-      "Appointment booking",
-      "Role-based authorization",
-      "OTP verification",
-      "Document and image uploads",
-      "bKash payment integration",
-    ],
-
-    challenges: [
-      "Managing appointment and payment workflows.",
-      "Implementing OTP verification using Redis.",
-      "Handling file uploads through Cloudinary.",
-      "Maintaining consistent error handling across API modules.",
-    ],
-
-    futurePlans: [
-      "Online video consultations.",
-      "Electronic prescription management.",
-      "Appointment reminder notifications.",
-      "A complete patient-facing frontend.",
-    ],
-
-    liveUrl: "",
-    clientGithub: "",
-    serverGithub: "",
-  },
-
-  {
-    slug: "apollo-gears",
-    title: "Apollo Gears",
-    category: "Car Rental Platform",
-    image: "/images/projects/apollo-gears.jpg",
-
-    shortDescription:
-      "A modern car rental application designed to simplify vehicle discovery and the rental booking process.",
-
-    description:
-      "Apollo Gears is a full-stack car rental project built using modern web technologies. The application is designed to provide a convenient experience for users exploring rental vehicles, creating accounts and accessing rental services.",
+      "GridGuard is a full-stack web application designed to improve load shedding and power outage management. The platform connects customers, operators and administrators through dedicated role-based functionalities. It provides a centralized system for managing load shedding schedules, reporting power outages, assigning technicians, processing service requests and handling digital payments. The application uses a modular backend architecture, relational database management and modern frontend technologies to deliver an efficient and user-friendly experience.",
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "shadcn/ui",
+      "TanStack Query",
       "Node.js",
+      "Express.js",
       "PostgreSQL",
       "Prisma",
+      "Redis",
+      "Zod",
+      "JWT",
+      "Stripe",
+      "bKash",
     ],
 
     features: [
-      "User registration and login",
-      "Vehicle browsing",
+      "Role-based access for customers, operators and administrators",
+      "Secure authentication and authorization",
+      "Load shedding schedule management",
+      "Power outage reporting and tracking",
+      "Customer service request management",
+      "Technician assignment and management",
+      "Stripe and bKash payment integration",
+      "Payment verification and webhook handling",
+      "Redis-based caching",
+      "Analytics and reporting",
       "Responsive user interface",
-      "Database integration",
-      "Frontend and backend architecture",
     ],
 
     challenges: [
-      "Connecting the frontend with backend services.",
-      "Configuring Prisma and PostgreSQL.",
-      "Resolving React hydration issues.",
-      "Managing frontend and backend dependencies.",
+      "Implementing secure role-based access control for multiple user roles.",
+      "Managing load shedding schedules and power outage workflows.",
+      "Handling technician assignments and customer service requests.",
+      "Integrating Stripe and bKash payment gateways.",
+      "Maintaining payment consistency through webhooks and database transactions.",
+      "Optimizing API performance using Redis caching.",
+      "Managing server state and API synchronization using TanStack Query.",
+      "Maintaining a scalable and modular backend architecture.",
     ],
 
     futurePlans: [
-      "Advanced vehicle filtering.",
-      "Complete rental booking management.",
-      "Online payment processing.",
-      "Customer reviews and ratings.",
+      "Real-time power outage notifications using WebSockets.",
+      "Interactive maps for visualizing affected areas.",
+      "AI-powered load shedding prediction.",
+      "Automated technician assignment based on location and availability.",
+      "Advanced electricity consumption analytics.",
+      "Mobile application for customers and technicians.",
+      "Automated testing and CI/CD integration.",
     ],
 
-    liveUrl: "",
-    clientGithub: "",
-    serverGithub: "",
+    liveUrl: "https://gridguard-frontend.vercel.app/",
+    clientGithub: "https://github.com/rafsanrad/gridguard-frontend",
+    serverGithub: "https://github.com/rafsanrad/gridguard-backend",
   },
 ];
