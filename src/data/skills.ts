@@ -1,4 +1,4 @@
-
+import { FaMobileAlt } from "react-icons/fa";
 import {
   SiHtml5,
   SiCss,
@@ -21,6 +21,15 @@ import {
   SiStripe,
   SiJsonwebtokens,
 } from "react-icons/si";
+import {
+  SiZod,
+  SiReactquery,
+  SiReacthookform,
+  SiFramer,
+  SiCloudinary,
+} from "react-icons/si";
+
+import { TbApi, TbWebhook, TbUsersGroup, TbMail } from "react-icons/tb";
 
 export const skillCategories = [
   {
@@ -35,6 +44,21 @@ export const skillCategories = [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
       { name: "shadcn/ui", icon: SiShadcnui },
+      {
+        name: "TanStack Query",
+        icon: SiReactquery,
+        color: "#FF4154",
+      },
+      {
+        name: "React Hook Form",
+        icon: SiReacthookform,
+        color: "#EC5990",
+      },
+      {
+        name: "Motion",
+        icon: SiFramer,
+        color: "#0055FF",
+      },
     ],
   },
   {
@@ -45,6 +69,36 @@ export const skillCategories = [
       { name: "Express.js", icon: SiExpress },
       { name: "JWT", icon: SiJsonwebtokens },
       { name: "Stripe", icon: SiStripe, color: "#635BFF" },
+      {
+        name: "bKash Payment",
+        icon: FaMobileAlt,
+        color: "#E2136E",
+      },
+      {
+        name: "REST API",
+        icon: TbApi,
+        color: "#7C9ED9",
+      },
+      {
+        name: "RBAC",
+        icon: TbUsersGroup,
+        color: "#10B981",
+      },
+      {
+        name: "Zod",
+        icon: SiZod,
+        color: "#3E67B1",
+      },
+      {
+        name: "Cloudinary",
+        icon: SiCloudinary,
+        color: "#3448C5",
+      },
+      {
+        name: "Webhooks",
+        icon: TbWebhook,
+        color: "#7C9ED9",
+      },
     ],
   },
   {
@@ -65,6 +119,11 @@ export const skillCategories = [
       { name: "GitHub", icon: SiGithub },
       { name: "Postman", icon: SiPostman, color: "#FF6C37" },
       { name: "Vercel", icon: SiVercel },
+      {
+        name: "EmailJS",
+        icon: TbMail,
+        color: "#F59E0B",
+      },
     ],
   },
 ];
