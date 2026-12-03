@@ -48,7 +48,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-96px)] items-center overflow-hidden py-16 lg:py-24"
+      className="relative flex min-h-[calc(100svh-96px)] items-center overflow-hidden py-12 lg:py-20"
     >
 
       {/* Background Glow */}
@@ -77,7 +77,7 @@ export default function Hero() {
             Hello, I am
           </p>
 
-          <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-6xl xl:text-7xl">
+          <h1 className="text-5xl font-bold tracking-tight text-foreground sm:text-5xl xl:text-6xl">
             {personalInfo.name}
             <span className="text-accent-text">.</span>
           </h1>
