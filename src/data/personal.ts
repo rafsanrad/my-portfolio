@@ -5,7 +5,7 @@ export const personalInfo = {
   designation: "Full Stack Developer",
 
   description:
-    "I am a passionate Full Stack Developer who enjoys building modern, scalable, and user-friendly web applications using Next.js, TypeScript, Node.js, Express.js, and PostgreSQL.",
+  "I build modern, scalable and user-friendly web applications. Passionate about full-stack development, clean architecture, and turning complex problems into simple digital solutions.",
 
   location: "Dhaka, Bangladesh",
 
