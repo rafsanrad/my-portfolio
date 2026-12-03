@@ -17,8 +17,8 @@ export const personalInfo = {
   resume: "",
 
   socials: {
-    github: "",
-    linkedin: "",
-    facebook: "",
+    github: "https://github.com/rafsanrad",
+    linkedin: "https://www.linkedin.com/in/rafsan-rad-6b8713228/",
+    facebook: "https://www.facebook.com/rafsan.rad.18",
   },
 };

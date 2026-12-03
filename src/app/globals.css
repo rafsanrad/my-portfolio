@@ -3,7 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Light Mode */
+/* ==============================
+   Light Mode
+============================== */
+
 :root {
   --background: #fffdf2;
   --foreground: #002147;
@@ -36,9 +39,17 @@
   --cream-white: #fffdf2;
 
   --radius: 0.75rem;
+
+  /* Global Section Spacing */
+  --section-padding: 96px;
+  --section-gap: 64px;
+  --container-padding: 8%;
 }
 
-/* Dark Mode */
+/* ==============================
+   Dark Mode
+============================== */
+
 .dark {
   --background: #002147;
   --foreground: #fffdf2;
@@ -67,7 +78,10 @@
   --ring: #7c9ed9;
 }
 
-/* Tailwind Theme */
+/* ==============================
+   Tailwind Theme
+============================== */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -107,6 +121,10 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+/* ==============================
+   Global Styles
+============================== */
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 106px;
@@ -116,7 +134,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-jakarta), Arial, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 ::selection {
@@ -124,32 +144,67 @@ body {
   color: var(--oxford-blue);
 }
 
+/* ==============================
+   Homepage Layout
+============================== */
+
+.portfolio-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.portfolio-main > section {
+  width: 100%;
+}
+
+/* ==============================
+   Section Horizontal Spacing
+============================== */
+
 .section-container {
   width: 100%;
   max-width: 1600px;
   margin-inline: auto;
-  padding-inline: 8%;
+  padding-inline: var(--container-padding);
 }
+
+/* ==============================
+   Section Vertical Spacing
+============================== */
+
+.section-padding {
+  padding-block: var(--section-padding);
+}
+
+/* ==============================
+   Tablet Responsive
+============================== */
 
 @media (max-width: 1024px) {
-  .section-container {
-    padding-inline: 5%;
+  :root {
+    --section-padding: 80px;
+    --section-gap: 48px;
+    --container-padding: 5%;
   }
 }
+
+/* ==============================
+   Mobile Responsive
+============================== */
 
 @media (max-width: 640px) {
-  .section-container {
-    padding-inline: 20px;
+  :root {
+    --section-padding: 56px;
+    --section-gap: 32px;
+    --container-padding: 20px;
   }
 }
 
-
-
-@media (max-width: 768px) {
-  .section-padding {
-    padding-block: 64px;
-  }
-}
+/* ==============================
+   Reduced Motion
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -158,5 +213,115 @@ body {
 
   body {
     transition: none;
+  }
+}
+
+
+
+/* ==============================
+   Meteor Shower Animation
+============================== */
+
+.meteor-background {
+  z-index: -1;
+}
+
+.meteor {
+  position: absolute;
+  display: block;
+
+  width: var(--meteor-length, 100px);
+  height: 1.5px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--vista-blue)
+  );
+
+  opacity: 0;
+
+  animation: meteor-shower
+    var(--meteor-duration, 7s)
+    linear
+    var(--meteor-delay, 0s)
+    infinite;
+
+  will-change: transform, opacity;
+}
+
+/* Glowing meteor head */
+
+.meteor::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  top: 50%;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: var(--accent-text);
+
+  box-shadow:
+    0 0 6px var(--vista-blue),
+    0 0 12px var(--vista-blue);
+
+  transform: translateY(-50%);
+}
+
+/* Meteor movement */
+
+@keyframes meteor-shower {
+  0% {
+    transform: translate3d(-180px, -180px, 0)
+      rotate(45deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.65;
+  }
+
+  65% {
+    opacity: 0.45;
+  }
+
+  85%,
+  100% {
+    transform: translate3d(450px, 450px, 0)
+      rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Dark mode meteor glow */
+
+.dark .meteor::after {
+  background: #d5e5ff;
+
+  box-shadow:
+    0 0 8px var(--vista-blue),
+    0 0 16px var(--vista-blue);
+}
+
+/* Reduce meteor density on mobile */
+
+@media (max-width: 640px) {
+  .meteor:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .meteor-background {
+    display: none;
   }
 }

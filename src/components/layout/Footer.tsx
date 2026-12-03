@@ -134,10 +134,6 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground">
               © {currentYear} {personalInfo.name}. All rights reserved.
             </p>
-
-            <p className="mt-2 text-xs text-accent-text">
-              Built with Next.js & TypeScript.
-            </p>
           </div>
 
           {/* Back to Top */}

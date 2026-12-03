@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -6,20 +5,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "motion/react";
 
-import {
-  ArrowRight,
-  Download,
-  MapPin,
-  Mail,
-} from "lucide-react";
+import { ArrowRight, Download, MapPin, Mail } from "lucide-react";
 
-import {
-  FaGithub,
-  FaLinkedinIn,
-  FaFacebookF,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa";
 
 import { personalInfo } from "@/data/personal";
+import MeteorBackground from "@/components/shared/MeteorBackground";
 
 export default function Hero() {
   const [resumeMessage, setResumeMessage] = useState(false);
@@ -48,17 +39,18 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-96px)] items-center overflow-hidden py-12 lg:py-20"
+      className="relative isolate flex min-h-[calc(100svh-96px)] items-center overflow-hidden py-10 lg:py-18"
     >
-
       {/* Background Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 size-[500px] rounded-full bg-vista-blue/20 blur-[150px]"
+        className="pointer-events-none absolute right-0 top-0 -z-10 size-[500px] rounded-full bg-vista-blue/20 blur-[150px]"
       />
 
-      <div className="section-container relative grid items-center gap-14 lg:grid-cols-2">
+      {/* Meteor Shower Background */}
+      <MeteorBackground />
 
+      <div className="section-container relative z-10 grid items-center gap-14 lg:grid-cols-2">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -66,7 +58,6 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="order-2 text-center lg:order-1 lg:text-left"
         >
-
           {/* Availability */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent-text">
             <span className="size-2 rounded-full bg-green-500" />
@@ -98,13 +89,8 @@ export default function Hero() {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
-
             {personalInfo.resume ? (
-              <a
-                href={personalInfo.resume}
-                download
-                className={primaryButton}
-              >
+              <a href={personalInfo.resume} download className={primaryButton}>
                 <Download size={18} />
                 Download Resume
               </a>
@@ -126,7 +112,6 @@ export default function Hero() {
               View Projects
               <ArrowRight size={18} />
             </Link>
-
           </div>
 
           {resumeMessage && (
@@ -137,7 +122,6 @@ export default function Hero() {
 
           {/* Social Links */}
           <div className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
-
             {socialLinks
               .filter((social) => social.href)
               .map((social) => (
@@ -160,7 +144,6 @@ export default function Hero() {
             >
               <Mail size={20} />
             </a>
-
           </div>
         </motion.div>
 
@@ -171,13 +154,10 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="order-1 flex justify-center lg:order-2"
         >
-
           <div className="relative w-full max-w-[280px] sm:max-w-[350px] lg:max-w-[420px]">
-
             <div className="absolute -inset-3 rounded-3xl border border-accent/50" />
 
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-accent/40 bg-muted">
-
               <Image
                 src={personalInfo.profileImage}
                 alt={personalInfo.fullName}
@@ -188,12 +168,10 @@ export default function Hero() {
               />
 
               <div className="absolute inset-0 bg-linear-to-t from-oxford-blue/20 to-transparent" />
-
             </div>
 
             {/* Floating Card */}
             <div className="absolute -bottom-5 -right-3 rounded-xl border border-border bg-card px-5 py-3 shadow-xl sm:-right-6">
-
               <p className="font-mono text-sm font-semibold text-accent-text">
                 {"<Developer />"}
               </p>
@@ -201,11 +179,9 @@ export default function Hero() {
               <p className="mt-1 text-xs text-muted-foreground">
                 Learn. Build. Improve.
               </p>
-
             </div>
           </div>
         </motion.div>
-
       </div>
     </section>
   );
