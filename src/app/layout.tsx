@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 
@@ -7,6 +6,7 @@ import ThemeProvider from "@/components/providers/ThemeProvider";
 
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
+import { Toaster } from "sonner";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -32,17 +32,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${jakarta.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-        >
+      <body className={`${jakarta.variable} ${geistMono.variable} antialiased`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <Navbar />
+
           {children}
-          <Footer/>
+
+          <Footer />
+
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            theme="system"
+            duration={4000}
+          />
         </ThemeProvider>
       </body>
     </html>
