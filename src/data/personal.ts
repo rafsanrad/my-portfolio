@@ -14,7 +14,7 @@ export const personalInfo = {
 
   profileImage: "/images/profile.jpg",
 
-  resume: "/Rafsan_Rad_Resume.pdf",
+  resume: "/Rafsan_Rad_Resume_Final.pdf",
 
   socials: {
     github: "https://github.com/rafsanrad",
